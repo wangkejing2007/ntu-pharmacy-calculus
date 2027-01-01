@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺大藥學系微積分課程筆記｜微積分 1・2・3</title>
+<meta name="description" content="國立臺灣大學藥學系大一微積分 1、2、3 的課程內容、修課時程、評量方式與藥學專業課程銜接筆記。">
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fffdf8; --surface2:#ece5d8; --text:#17202b; --muted:#5b6572;
+  --line:#d8cfbf; --navy:#0b2a4a; --teal:#087f7a; --gold:#c99700; --red:#b3402f;
+  --chip:#e7f2f1; --shadow:0 18px 45px rgba(11,42,74,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d141c;--surface:#16212d;--surface2:#1d2b3a;--text:#eef3f7;--muted:#a9b6c3;--line:#2c3d4f;--navy:#dcebf7;--teal:#39c2b8;--gold:#e4b93c;--red:#ff8a76;--chip:#173b3a;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}
+a{color:var(--teal);text-underline-offset:3px}
+.hero{background:linear-gradient(135deg,#071d35 0%,#0b3a5c 58%,#087f7a 130%);color:#fff;padding:56px 20px 44px;overflow:hidden;position:relative}
+.hero::after{content:"∫ ∂x lim Σ";position:absolute;right:-10px;bottom:-34px;font-family:Georgia,serif;font-size:clamp(72px,14vw,170px);font-weight:700;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.kicker{letter-spacing:.22em;font-size:.82rem;font-weight:700;color:#9fe3dc;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.12;margin:.35em 0 .25em;max-width:820px}
+.lede{font-size:clamp(1rem,2.4vw,1.22rem);color:#dcebf7;max-width:760px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;max-width:880px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:1.9rem;line-height:1.1;color:#ffd75e}.stat span{font-size:.9rem;color:#dcebf7}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
+main{padding:36px 0 64px}
+section{margin:0 0 30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+h2{font-size:clamp(1.55rem,3.5vw,2.2rem);line-height:1.3;margin:0 0 14px;color:var(--navy)}
+h3{font-size:1.18rem;margin:24px 0 8px;color:var(--navy)}
+p{margin:10px 0}.muted{color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.phase{border-top:6px solid var(--teal);background:var(--surface2);border-radius:16px;padding:18px}
+.phase:nth-child(2){border-top-color:var(--gold)}.phase:nth-child(3){border-top-color:var(--red)}
+.phase .when{font-weight:800;color:var(--teal)}.phase h3{margin:4px 0 6px;font-size:1.35rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mini{background:var(--surface2);border-radius:16px;padding:18px}.mini h3{margin-top:0}
+ul{margin:8px 0;padding-left:1.35em}li{margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.96rem}
+th,td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:var(--surface2)}
+.callout{border-left:6px solid var(--gold);background:var(--surface2);border-radius:0 16px 16px 0;padding:16px 20px;margin:18px 0}
+.callout strong{color:var(--navy)}
+.formula{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;background:var(--surface2);border-radius:14px;padding:14px 18px;overflow-x:auto;white-space:nowrap}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:20px 0}
+.flow .box{background:var(--surface2);border-radius:16px;padding:16px}.flow .arrow{align-self:center;font-size:1.5rem;color:var(--teal);font-weight:800}
+small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.92rem}
+@media(max-width:760px){
+  .hero{padding:40px 0 34px}.stats{grid-template-columns:repeat(2,1fr)}
+  .timeline,.grid{grid-template-columns:1fr}.card{padding:22px 18px}
+  .flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}
+  table{font-size:.9rem}th,td{padding:9px 7px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">National Taiwan University · School of Pharmacy</div>
+    <h1>臺大藥學系<br>微積分課程筆記</h1>
+    <p class="lede">微積分 1、2、3 不是高中數學的延伸，而是一套在大一完成、半學期密集推進的定量基礎訓練：從單變數微分、積分與微分方程，一路走到多變數微積分。</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>門系訂必修</span></div>
+      <div class="stat"><b>6</b><span>總學分（各 2 學分）</span></div>
+      <div class="stat"><b>8 週</b><span>每門密集課程長度</span></div>
+      <div class="stat"><b>大一</b><span>上下學期依序完成</span></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="本頁目錄"><div class="wrap">
+  <a href="#overview">總覽</a><a href="#calc1">微積分 1</a><a href="#calc2">微積分 2</a>
+  <a href="#calc3">微積分 3</a><a href="#assessment">授課與評量</a><a href="#pharmacy">藥學銜接</a><a href="#study">讀法</a><a href="#sources">來源</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="overview" class="card">
+  <h2>一、課程總覽：三段接力，節奏很快</h2>
+  <p>依臺大藥學系 114 學年度入學課程規劃，微積分 1、2、3 均列為一年級必修，各 2 學分、合計 6 學分，必修認可範圍為「不限開課院系」。實務上多由數學系統一教學班開設，採半學期密集課程。</p>
+  <div class="timeline">
+    <article class="phase"><div class="when">大一上 · 第 1–8 週</div><h3>微積分 1</h3><p>單變數微分學：極限、連續、導數與最佳化。</p></article>
+    <article class="phase"><div class="when">大一上 · 第 9–16 週</div><h3>微積分 2</h3><p>單變數積分學：定積分、積分技巧、微分方程與泰勒展式。</p></article>
+    <article class="phase"><div class="when">大一下 · 第 1–8 週</div><h3>微積分 3</h3><p>多變數微積分：偏微分、梯度、極值與二重積分。</p></article>
+  </div>
+  <div class="callout"><strong>先看懂節奏：</strong>每門只有 8 週，卻各有 2 學分與完整考試。落後一週，等於落後八分之一門課；這套課拚的不是考前衝刺，而是每週跟上、每週做題。</div>
+  <p class="muted">註：實際開課週次、班次與授課語言依當學期課程網與選課規定為準；不同學年度可能調整。</p>
+</section>
+
+<section id="calc1" class="card">
+  <h2>二、微積分 1：單變數微分學</h2>
+  <p>這一門建立「變化率」的語言：函數如何趨近、是否連續、瞬間變化多快，以及如何用導數判斷圖形與最佳值。</p>
+  <div class="chips"><span class="chip">函數與極限</span><span class="chip">連續性</span><span class="chip">導數</span><span class="chip">鏈鎖律</span><span class="chip">隱函數微分</span><span class="chip">均值定理</span><span class="chip">羅必達法則</span><span class="chip">最佳化</span></div>
+  <div class="grid">
+    <div class="mini"><h3>核心內容</h3><ul>
+      <li>函數、反函數與對數函數</li>
+      <li>極限的計算、精確定義、連續性與水平漸近線</li>
+      <li>導數與變化率、導函數</li>
+      <li>多項式、指數、三角、對數與反三角函數的微分規則</li>
+      <li>乘法、除法、鏈鎖律與隱微分</li>
+      <li>相關變化率、線性逼近與微分式</li>
+    </ul></div>
+    <div class="mini"><h3>應用與判讀</h3><ul>
+      <li>最大值、最小值與臨界點</li>
+      <li>均值定理與導數符號判讀</li>
+      <li>函數圖形：遞增遞減、凹凸、反曲點、漸近線</li>
+      <li>不定形與羅必達法則</li>
+      <li>最佳化問題：把文字條件翻譯成目標函數與限制</li>
+      <li>反導函數，為微積分 2 的積分鋪路</li>
+    </ul></div>
+  </div>
+  <h3>先備要求</h3>
+  <p>課程要求學生熟練高中數學，並完成臺大為新生預備的線上「微積分學前自我檢測」。指定教材為 Stewart、Clegg 與 Watson 的 <em>Calculus: Early Transcendentals</em> 第 9 版。</p>
+  <p class="formula">f′(x) = lim<sub>h→0</sub> [ f(x+h) − f(x) ] / h</p>
+</section>
+
+<section id="calc2" class="card">
+  <h2>三、微積分 2：單變數積分學</h2>
+  <p>這一門把「累積量」形式化：面積、體積、機率與隨時間累積的暴露量，都回到同一個積分概念；同時開始解最基本的微分方程。</p>
+  <div class="chips"><span class="chip">黎曼和</span><span class="chip">微積分基本定理</span><span class="chip">代換積分</span><span class="chip">分部積分</span><span class="chip">瑕積分</span><span class="chip">機率應用</span><span class="chip">微分方程</span><span class="chip">泰勒展式</span></div>
+  <div class="grid">
+    <div class="mini"><h3>核心內容</h3><ul>
+      <li>定積分定義與黎曼和</li>
+      <li>微積分基本定理與淨變化定理</li>
+      <li>不定積分、變數代換、分部積分、三角積分</li>
+      <li>曲線間面積、平均值與體積等幾何量</li>
+      <li>瑕積分的定義、收斂判斷與計算</li>
+      <li>積分在機率上的應用</li>
+    </ul></div>
+    <div class="mini"><h3>往後延伸</h3><ul>
+      <li>以微分方程建立變化模型</li>
+      <li>可分離變數型微分方程</li>
+      <li>一階線性微分方程；部分班次亦及二階線性常係數方程</li>
+      <li>級數與泰勒展式：以多項式逼近複雜函數</li>
+      <li>高階逼近與誤差概念</li>
+    </ul></div>
+  </div>
+  <div class="callout"><strong>強度提醒：</strong>部分學年度課程大綱建議每週至少 8 小時課後自修。2 學分看起來不多，但 8 週密集授課使每週負荷接近一門完整學期課。</div>
+  <p class="formula">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)，其中 F′ = f</p>
+</section>
+
+<section id="calc3" class="card">
+  <h2>四、微積分 3：多變數微積分</h2>
+  <p>真實系統很少只有一個變數。微積分 3 把微分與積分推廣到多變數函數，處理「同時受多個因素影響」的量。</p>
+  <div class="chips"><span class="chip">多變數函數</span><span class="chip">偏微分</span><span class="chip">切平面</span><span class="chip">方向導數</span><span class="chip">梯度</span><span class="chip">拉格朗日乘數法</span><span class="chip">二重積分</span><span class="chip">Fubini 定理</span></div>
+  <div class="grid">
+    <div class="mini"><h3>微分部分</h3><ul>
+      <li>多變數函數的極限與連續</li>
+      <li>偏導數與可微分性</li>
+      <li>切平面與線性逼近</li>
+      <li>多變數鏈鎖律</li>
+      <li>方向導數與梯度：函數上升最快的方向</li>
+      <li>多變數極值與拉格朗日乘數法（限制條件下最佳化）</li>
+    </ul></div>
+    <div class="mini"><h3>積分部分</h3><ul>
+      <li>二重積分與逐次積分</li>
+      <li>Fubini 定理：交換積分順序</li>
+      <li>變數變換與 Jacobian</li>
+      <li>面積、體積、質量與質心等幾何量</li>
+      <li>重積分在機率上的應用</li>
+    </ul></div>
+  </div>
+  <p class="formula">∇f = ( ∂f/∂x , ∂f/∂y )　·　D<sub>u</sub>f = ∇f · u</p>
+</section>
+
+<section id="assessment" class="card">
+  <h2>五、授課與評量：以當學期大綱為準</h2>
+  <p>常見形式是中文授課、英文教科書，含習題課（實習課）與線上作業系統（如 WeBWorK）；亦有英文授課班次。評量比例因學年度、班次與教師而異，不能把某一年的比例當成固定規則。</p>
+  <table>
+    <thead><tr><th>項目</th><th>常見組成</th><th>判讀方式</th></tr></thead>
+    <tbody>
+      <tr><td>平時作業</td><td>WeBWorK 線上作業、學習單、手寫作業</td><td>合計常約占 20–40%</td></tr>
+      <tr><td>小考</td><td>習題課或課堂小考，範圍為近期單元</td><td>常約占 20–30%</td></tr>
+      <tr><td>期考／總測驗</td><td>半學期結束時的紙筆測驗，範圍為整門課</td><td>常約占 50–60%</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">上表是近年不同班次大綱的區間整理，不是臺大統一規定。選課後第一件事：打開自己班次的課程大綱，確認作業系統、繳交節奏、小考日期與期考比例。</p>
+</section>
+
+<section id="pharmacy" class="card">
+  <h2>六、為什麼藥學系要修到微積分 3？</h2>
+  <p>微積分在藥學裡不是裝飾性的基礎學科，而是後續定量課程的共同語言：統計推論需要積分定義機率，藥物動力學需要微分方程描述濃度隨時間的變化，暴露量則是濃度曲線下的面積。</p>
+  <div class="flow">
+    <div class="box"><strong>大一</strong><br>微積分 1、2、3<br><span class="muted">變化率、累積量、多變數最佳化</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><strong>大一至大二</strong><br>流行病學、生物統計學<br><span class="muted">機率分布、估計與檢定背後的積分</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><strong>大三</strong><br>生物藥劑學暨藥物動態學<br><span class="muted">ADME、半衰期、清除率與 AUC</span></div>
+  </div>
+  <div class="grid">
+    <div class="mini"><h3>濃度隨時間衰減</h3><p>一室模型中，藥物濃度常以指數衰減描述；微分方程讓「消除速率與現有濃度成正比」變成可計算的模型。</p><p class="formula">C(t) = C₀ e<sup>−kt</sup></p></div>
+    <div class="mini"><h3>總暴露量 AUC</h3><p>血中濃度曲線下面積（AUC）是濃度對時間的積分，直接對應微積分 2 的定積分與瑕積分。</p><p class="formula">AUC = ∫<sub>0</sub><sup>∞</sup> C(t) dt</p></div>
+  </div>
+  <p>再往後，臨床藥學、藥物研發與藥學研究中的劑量調整、族群藥動模型與試驗設計，都建立在這套定量語言上。大一結束前接觸偏微分、拉格朗日乘數法與二重積分，是為這些課程預先鋪路。</p>
+</section>
+
+<section id="study" class="card">
+  <h2>七、三門課的讀法差異</h2>
+  <table>
+    <thead><tr><th>課程</th><th>主要難點</th><th>有效讀法</th></tr></thead>
+    <tbody>
+      <tr><td><strong>微積分 1</strong></td><td>觀念地基：極限、連續與導數定義若含糊，後面全會搖晃</td><td>每個定理先問「它在說什麼」再練計算；圖形判讀與代數同步</td></tr>
+      <tr><td><strong>微積分 2</strong></td><td>計算密集：積分技巧的辨識速度與代數熟練度</td><td>大量限時做題，建立「看到型態→選技巧」的反射；錯題分類複測</td></tr>
+      <tr><td><strong>微積分 3</strong></td><td>觀念抽象：多變數的幾何直覺與符號同時增加</td><td>每個概念都畫圖：等高線、切平面、梯度方向；先幾何、後公式</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>一句話總結：</strong>微積分 1 重理解、微積分 2 重熟練、微積分 3 重想像。三門連續 8 週推進，真正的策略只有一個——不要欠帳。</div>
+</section>
+
+<section id="sources" class="card">
+  <h2>八、資料來源與查核說明</h2>
+  <p>本筆記依一份 ChatGPT 分享對話重新整理，並逐項對照臺大官方公開資料查核；官方資料與原對話不一致處，以官方資料為準（例如流行病學在藥學系課程地圖中列為大一必修、生物統計學為大二必修）。</p>
+  <ul>
+    <li><a href="https://rx.mc.ntu.edu.tw/myDOP/SCENE/CURRICULUM/maincurriculum.php?rub=curriculum//1">國立臺灣大學藥學系／課程介紹</a>：114 學年度入學課程規劃，微積分 1、2、3 各 2 學分。</li>
+    <li><a href="https://exam.aca.ntu.edu.tw/fcc/doc/Syllabus_calculus1_updated_2022.pdf">臺大微積分 1 課程大綱（教務處）</a>：章節範圍與教材。</li>
+    <li><a href="https://course.ntu.edu.tw/courses/114-1/53128">臺大課程網：微積分 2（114-1）</a>：課程概述、學習目標與進度。</li>
+    <li><a href="https://nol.ntu.edu.tw/nol/note/113-2/cal.pdf">臺大數學系微積分課程選課說明（113-2）</a>：模組班週次與分組限制。</li>
+    <li><a href="https://chatgpt.com/s/t_6b37747aa5a08191aa44763aadf16044">原始 ChatGPT 分享對話</a>：本筆記的整理起點。</li>
+  </ul>
+  <p><small>整理日期：2027-01-01。課程內容、週次、評量比例與教材版本均可能隨學年度調整，修課前請以臺大課程網當學期大綱為準。本頁為個人學習筆記，非臺大官方文件。</small></p>
+</section>
+
+</main>
+<footer><div class="wrap">臺大藥學系微積分課程筆記 · 微積分 1・2・3 · 個人整理，資料來源見上</div></footer>
+</body>
+</html>

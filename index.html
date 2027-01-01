@@ -82,12 +82,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 </header>
 
 <nav aria-label="本頁目錄"><div class="wrap">
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">目錄<span class="caret">▾</span></button>
-  <div class="menu-panel" id="menuPanel">
-    <a href="#overview">總覽</a><a href="#calc1">微積分 1</a><a href="#calc2">微積分 2</a>
-    <a href="#calc3">微積分 3</a><a href="#textbook">指定教材</a><a href="#assessment">授課與評量</a>
-    <a href="#pharmacy">藥學銜接</a><a href="#study">讀法</a><a href="#sources">來源</a>
-  </div>
+  <select class="unit-select" id="unitSelect" aria-label="請選擇筆記單元">
+    <option value="" selected>請選擇筆記單元</option>
+    <option value="#overview">1 總覽</option>
+    <option value="#calc1">2 微積分 1</option>
+    <option value="#calc2">3 微積分 2</option>
+    <option value="#calc3">4 微積分 3</option>
+    <option value="#textbook">5 指定教材</option>
+    <option value="#assessment">6 授課與評量</option>
+    <option value="#pharmacy">7 藥學銜接</option>
+    <option value="#study">8 讀法</option>
+    <option value="#sources">9 來源</option>
+  </select>
+  <a class="resource-btn" href="#" aria-label="自學資源（尚未連結）">自學資源</a>
 </div></nav>
 
 <main class="wrap">
@@ -272,25 +279,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <footer><div class="wrap">臺大藥學系微積分課程筆記 · 微積分 1・2・3 · 個人整理，資料來源見上</div></footer>
 <script>
 (function(){
-  var btn=document.getElementById('menuBtn'),panel=document.getElementById('menuPanel');
-  function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-  btn.addEventListener('click',function(e){e.stopPropagation();var open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});
-  panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
-  document.addEventListener('click',function(e){if(!e.target.closest('nav'))close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  var links=[].slice.call(document.querySelectorAll('.menu-panel a[href^="#"]'));
-  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-  var obs=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        links.forEach(function(a){a.classList.remove('active');});
-        var a=map[e.target.id]; if(a){a.classList.add('active');}
-      }
-    });
-  },{rootMargin:'-30% 0px -60% 0px'});
-  links.forEach(function(a){
-    var s=document.getElementById(a.getAttribute('href').slice(1));
-    if(s) obs.observe(s);
+  var sel=document.getElementById('unitSelect');
+  sel.addEventListener('change',function(){
+    if(sel.value){ location.hash=sel.value; }
+  });
+  window.addEventListener('hashchange',function(){
+    var h=location.hash;
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].value===h){ sel.selectedIndex=i; return; }
+    }
   });
 })();
 </script>

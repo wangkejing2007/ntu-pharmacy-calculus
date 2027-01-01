@@ -26,16 +26,20 @@ h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.12;margin:.35em 0 .25em;max-
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;max-width:880px}
 .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px}
 .stat b{display:block;font-size:1.9rem;line-height:1.1;color:#ffd75e}.stat span{font-size:.9rem;color:#dcebf7}
-nav{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,transparent),color-mix(in srgb,var(--bg) 88%,transparent));backdrop-filter:blur(12px);border-bottom:2px solid var(--teal);box-shadow:0 10px 28px rgba(11,42,74,.16)}
-nav .wrap{display:flex;gap:10px;overflow-x:auto;padding-top:14px;padding-bottom:14px;scrollbar-width:none}
-nav .wrap::-webkit-scrollbar{display:none}
-nav a{counter-increment:navbtn;white-space:nowrap;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0b3a5c,#087f7a);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 20px 10px 14px;font-size:1rem;font-weight:800;letter-spacing:.02em;box-shadow:0 6px 16px rgba(8,127,122,.38),inset 0 1px 0 rgba(255,255,255,.35);display:inline-flex;align-items:center;gap:9px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
-nav a::before{content:counter(navbtn);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#ffd75e;color:#0b2a4a;font-size:.85rem;font-weight:900;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-nav .wrap{counter-reset:navbtn}
-nav a:hover,nav a:focus-visible{transform:translateY(-3px) scale(1.04);background:linear-gradient(135deg,#087f7a,#0aa79f);box-shadow:0 12px 24px rgba(8,127,122,.5),inset 0 1px 0 rgba(255,255,255,.45);outline:none}
-nav a:active{transform:translateY(0) scale(.98)}
-nav a.active{background:linear-gradient(135deg,#c99700,#e4b93c);color:#17202b;border-color:#fff3c4;box-shadow:0 10px 22px rgba(201,151,0,.5)}
-nav a.active::before{background:#0b2a4a;color:#ffd75e}
+nav{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,transparent),color-mix(in srgb,var(--bg) 88%,transparent));backdrop-filter:blur(12px);border-bottom:2px solid var(--teal);box-shadow:0 10px 28px rgba(11,42,74,.16)}
+nav .wrap{position:relative;padding-top:12px;padding-bottom:12px}
+.menu-btn{display:inline-flex;align-items:center;gap:12px;cursor:pointer;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 24px;font-size:1.08rem;font-weight:900;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#0b3a5c,#087f7a);box-shadow:0 8px 20px rgba(8,127,122,.42),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .16s ease,box-shadow .16s ease}
+.menu-btn:hover,.menu-btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px rgba(8,127,122,.52);outline:none}
+.menu-btn .caret{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#ffd75e;color:#0b2a4a;font-size:.95rem;transition:transform .2s ease}
+.menu-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.menu-panel{position:absolute;left:20px;top:calc(100% + 8px);width:min(680px,calc(100vw - 40px));background:var(--surface);border:2px solid var(--teal);border-radius:20px;box-shadow:0 24px 55px rgba(11,42,74,.3);padding:16px;display:none;counter-reset:navbtn}
+.menu-panel.open{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.menu-panel a{counter-increment:navbtn;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0b3a5c,#087f7a);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 14px;font-size:1rem;font-weight:800;display:flex;align-items:center;gap:10px;box-shadow:0 6px 16px rgba(8,127,122,.35);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.menu-panel a::before{content:counter(navbtn);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#ffd75e;color:#0b2a4a;font-size:.88rem;font-weight:900}
+.menu-panel a:hover,.menu-panel a:focus-visible{transform:translateY(-3px);background:linear-gradient(135deg,#087f7a,#0aa79f);box-shadow:0 12px 24px rgba(8,127,122,.5);outline:none}
+.menu-panel a.active{background:linear-gradient(135deg,#c99700,#e4b93c);color:#17202b}
+.menu-panel a.active::before{background:#0b2a4a;color:#ffd75e}
+@media(max-width:640px){.menu-panel.open{grid-template-columns:repeat(2,1fr)}}
 main{padding:36px 0 64px}
 section{margin:0 0 30px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
@@ -78,8 +82,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 </header>
 
 <nav aria-label="本頁目錄"><div class="wrap">
-  <a href="#overview">總覽</a><a href="#calc1">微積分 1</a><a href="#calc2">微積分 2</a>
-  <a href="#calc3">微積分 3</a><a href="#textbook">指定教材</a><a href="#assessment">授課與評量</a><a href="#pharmacy">藥學銜接</a><a href="#study">讀法</a><a href="#sources">來源</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">目錄<span class="caret">▾</span></button>
+  <div class="menu-panel" id="menuPanel">
+    <a href="#overview">總覽</a><a href="#calc1">微積分 1</a><a href="#calc2">微積分 2</a>
+    <a href="#calc3">微積分 3</a><a href="#textbook">指定教材</a><a href="#assessment">授課與評量</a>
+    <a href="#pharmacy">藥學銜接</a><a href="#study">讀法</a><a href="#sources">來源</a>
+  </div>
 </div></nav>
 
 <main class="wrap">
@@ -264,7 +272,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <footer><div class="wrap">臺大藥學系微積分課程筆記 · 微積分 1・2・3 · 個人整理，資料來源見上</div></footer>
 <script>
 (function(){
-  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var btn=document.getElementById('menuBtn'),panel=document.getElementById('menuPanel');
+  function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(e){e.stopPropagation();var open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+  document.addEventListener('click',function(e){if(!e.target.closest('nav'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  var links=[].slice.call(document.querySelectorAll('.menu-panel a[href^="#"]'));
   var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
   var obs=new IntersectionObserver(function(es){
     es.forEach(function(e){
